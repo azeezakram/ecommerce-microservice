@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/payment
+    username: user
+    password: user
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: paymentNotificationRequest:com.azeez.paymentservice.messaging.producer.notification.PaymentNotificationRequest
+
+server:
+  port: 8060
+
+#application:
+#  config:
+#    customer-url: http://localhost:8222/api/v1/customer
+#    product-url: http://localhost:8222/api/v1/product
+#    order-url: http://localhost:8222/api/v1/order
+#    payment-url: http://localhost:8222/api/v1/payment
