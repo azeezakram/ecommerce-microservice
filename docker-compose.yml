@@ -107,18 +107,18 @@ services:
     networks:
       - microservices-net
 
-#  keycloak:
-#    container_name: keycloak-ms
-#    image: quay.io/keycloak/keycloak:26.6.1
-#    ports:
-#      - 9098:8080
-#    environment:
-#      KEYCLOAK_ADMIN: admin
-#      KEYCLOAK_ADMIN_PASSWORD: admin
-#    networks:
-#      - microservices-net
-#    command:
-#      - "start-dev"
+  keycloak:
+    container_name: keycloak-ms
+    image: quay.io/keycloak/keycloak:26.6.1
+    ports:
+      - 9098:8080
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    networks:
+      - microservices-net
+    command:
+      - "start-dev"
 
 networks:
   microservices-net:
